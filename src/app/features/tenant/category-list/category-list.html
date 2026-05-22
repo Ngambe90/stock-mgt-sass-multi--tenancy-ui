@@ -1,0 +1,46 @@
+ <p-toast position="top-right"/>
+ <div class="flex justify-content-end">
+        <p-button label="Add Category" icon="pi pi-plus" class="p-button-sm p-button-outlined" (click)="addCategory()"></p-button>
+    </div>
+ @if(categories.length > 0){
+    <div>
+    <h2>Category List</h2>
+    <div class="flex justify-content-end">
+        <p-button label="Add Category" icon="pi pi-plus" class="p-button-sm p-button-outlined" (click)="addCategory()"></p-button>
+    </div>
+    <div class="card">
+        <p-table [value]="categories" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template #header>
+                <tr>
+                    <th>Category Name</th>
+                    <th>Description</th>
+                    <th>Number of Products</th>
+                    <th>Status</th>
+                    <th><i class="pi pi-spin pi-cog" style="font-size: 1rem;"></i></th>
+                </tr>
+            </ng-template>
+            <ng-template #body let-category>
+                <tr>
+                    <td>{{ category.categorieName }}</td>
+                    <td>{{ category.description }}</td>
+                    <td>{{ category.nbProducts }}</td>
+                    <td>
+                        <div class="flex justify-content-center gap-2">
+                           
+                                <i (click)="editCategory(category.id)" class="pi pi-pencil cursor-pointer" style="color: slateblue;" pTooltip="Edite Category"></i>
+                            
+                                <i (click)="deleteCategory(category.id)" class="pi pi-trash cursor-pointer" style="color: red;" pTooltip="Delete Category"></i>
+                                  
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+ </div>
+        
+ }@else {
+    <p>no Categories found</p>
+ }
+ 

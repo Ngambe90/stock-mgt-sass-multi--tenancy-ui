@@ -1,0 +1,60 @@
+<div class="card">
+    <h1>Manage Product</h1>
+    <div class="flex flex-column gap-3">
+        <div>
+            <p-select [options]="categories" [(ngModel)]="selectedCategory" [checkmark]="true" optionLabel="categorieName" [showClear]="true" placeholder="Select a Category"/>
+             @if(hasError('categorieName')) {
+                    <small class="text-red-500">{{ getErrorMsg('categorieName') }}</small>
+                }
+        </div>
+        <div>
+            <p-floatlabel variant="on">
+                <input pInputText id="productName" name="productName" [(ngModel)]="productRequest.product_name" autocomplete="off" />
+                <label for="productName">Product Name</label>
+            </p-floatlabel>
+             @if(hasError('product_name')) {
+                    <small class="text-red-500">{{ getErrorMsg('product_name') }}</small>
+                }
+        </div>
+         <div>
+            <p-floatlabel variant="on">
+                <input pInputText id="reference" name="reference" [(ngModel)]="productRequest.reference" autocomplete="off" />
+                <label for="reference">Product Reference</label>
+            </p-floatlabel>
+             @if(hasError('reference')) {
+                    <small class="text-red-500">{{ getErrorMsg('reference') }}</small>
+                }
+        </div>
+         <div>
+            <p-floatlabel variant="on">
+                <p-inputnumber inputId="price" [(ngModel)]="productRequest.price" />
+                <label class="mb-2 " for="price">Product Price</label>
+            </p-floatlabel>
+             @if(hasError('price')) {
+                    <small class="text-red-500">{{ getErrorMsg('price') }}</small>
+                }
+        </div>
+         <div>
+            <p-floatlabel variant="on">
+                <p-inputnumber inputId="alerteThresholds" [(ngModel)]="productRequest.alerteThresholds" />
+                <label class="mb-2 " for="alerteThresholds">Alert Threshold</label>
+            </p-floatlabel>
+             @if(hasError('alerteThresholds')) {
+                    <small class="text-red-500">{{ getErrorMsg('alerteThresholds') }}</small>
+                }
+        </div>
+        <div>
+            <p-floatlabel variant="on">
+                <input pInputText id="description" name="description" [(ngModel)]="productRequest.description" autocomplete="off" />
+                <label for="description">Product Description</label>
+            </p-floatlabel>
+             @if(hasError('description')) {
+                    <small class="text-red-500">{{ getErrorMsg('description') }}</small>
+                }
+        </div>
+        <div class="flex  gap-3">
+        <p-button label="Save" (click)="saveProduct()"></p-button>
+        <p-button label="Cancel" class="p-button-secondary" (click)="cancel()"></p-button>
+    </div>
+    </div>
+</div>

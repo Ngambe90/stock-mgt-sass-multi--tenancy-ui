@@ -1,0 +1,28 @@
+<div class="card">
+    <h1>Manage Category</h1>
+    <div class="flex flex-column gap-3">
+        <div>
+            <p-floatlabel variant="on">
+                <input pInputText id="categorieName" name="categorieName" [(ngModel)]="categoryRequest.categorieName" autocomplete="off" />
+                <label for="categorieName">Category Name</label>
+            </p-floatlabel>
+             @if(hasError('categorieName')) {
+                    <small class="text-red-500">{{ getErrorMsg('categorieName') }}</small>
+                }
+        </div>
+        <div>
+            <p-floatlabel variant="on">
+                <input pInputText id="description" name="description" [(ngModel)]="categoryRequest.description" autocomplete="off" />
+                <label for="description">Category Description</label>
+            </p-floatlabel>
+             @if(hasError('description')) {
+                    <small class="text-red-500">{{ getErrorMsg('description') }}</small>
+                }
+        </div>
+        <div class="flex  gap-3">
+        <p-button label="Save" (click)="saveCategory()"></p-button>
+        <p-button label="Cancel" class="p-button-secondary" (click)="cancel()"></p-button>
+    </div>
+    </div>
+    
+</div>

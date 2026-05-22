@@ -1,0 +1,17 @@
+<div>
+    <div class="flex gap-3 align-items-center bg-gray-300 p-3 border-bottom-1 surface-border">
+        <div class="flex-1">
+            <span>SaaS Stock App - Multi Tenant</span>
+            <p-button variant="text" severity="info"(onClick)="navigateTo('categories')" label="Categories"/>
+            <p-button variant="text" severity="info"(onClick)="navigateTo('products')" label="Products"/>
+            <p-button variant="text" severity="info"(onClick)="navigateTo('stock-mvts')" label="Stock Movements"/>
+            <p-button variant="text" severity="info"(onClick)="navigateTo('users')" label="Manage users"/>
+        </div>
+        <div>
+            <p-button variant="text" severity="danger"(onClick)="logout()" label="Logout"/>
+        </div>
+    </div>
+    <div class="p-3">
+        <router-outlet/>
+    </div>
+</div>

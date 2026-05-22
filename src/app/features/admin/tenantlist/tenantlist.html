@@ -1,0 +1,48 @@
+ <p-toast position="top-right"/>
+ @if(tenants.length > 0){
+    <div>
+    <h2>Tenant List</h2>
+    <div class="card">
+        <p-table [value]="tenants" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template #header>
+                <tr>
+                    <th>Company Name</th>
+                    <th>Company Code</th>
+                    <th>Company Email</th>
+                    <th>Admin full name</th>
+                    <th>Admin Email</th>
+                    <th>Status</th>
+                    <th><i class="pi pi-spin pi-cog" style="font-size: 1rem;"></i></th>
+                </tr>
+            </ng-template>
+            <ng-template #body let-tenants>
+                <tr>
+                    <td>{{ tenants.companyName }}</td>
+                    <td>{{ tenants.companyCode }}</td>
+                    <td>{{ tenants.email }}</td>
+                    <td>{{ tenants.adminFullName }}</td>
+                    <td>{{ tenants.adminEmail }}</td>
+                    <td>{{ tenants.status }}</td>
+                    <td>
+                        <div class="flex justify-content-center gap-2">
+                            @if(tenants.status === 'PENDING') {
+                                <i (click)="approuveTenant(tenants.id)" class="pi pi-check cursor-pointer" style="color: slateblue;" pTooltip="Approve Tenant"></i>
+                            }@else if (tenants.status ==='ACTIVE') {
+                                <i (click)="deactivateTenant(tenants.id)" class="pi pi-circle-off cursor-pointer" style="color: green;" pTooltip="Deactivate Tenant"></i>
+                                <i (click)="suspendTenant(tenants.id)" class="pi pi-times cursor-pointer" style="color: red;" pTooltip="Suspend Tenant"></i>
+                            }@else if (tenants.status ==='INACTIVE'||tenants.status ==='SUSPENDED') {
+                              <i (click)="activateTenant(tenants.id)" class="pi pi-circle-on cursor-pointer" style="color: gray;" pTooltip="Activate Tenant"></i>  
+                            }
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+ </div>
+        
+ }@else {
+    <p>no Tenants found</p>
+ }
+ 

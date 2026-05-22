@@ -1,0 +1,60 @@
+<div class="card">
+    <h1>Manage User</h1>
+    <div class="flex flex-column gap-3">
+        <div>
+            <p-select [options]="roles" [(ngModel)]="userRequest.role" [showClear]="true" placeholder="Select a Role"/>
+             @if(hasError('role')) {
+                    <small class="text-red-500">{{ getErrorMsg('role') }}</small>
+                }
+        </div>
+        <div>
+            <p-floatlabel variant="on">
+                <input pInputText id="firstName" name="firstName" [(ngModel)]="userRequest.firstName" autocomplete="off" />
+                <label for="firstName">First Name</label>
+            </p-floatlabel>
+             @if(hasError('firstName')) {
+                    <small class="text-red-500">{{ getErrorMsg('firstName') }}</small>
+                }
+        </div>
+         <div>
+            <p-floatlabel variant="on">
+                <input pInputText id="lastName" name="lastName" [(ngModel)]="userRequest.lastName" autocomplete="off" />
+                <label for="lastName">Last Name</label>
+            </p-floatlabel>
+             @if(hasError('lastName')) {
+                    <small class="text-red-500">{{ getErrorMsg('lastName') }}</small>
+                }
+        </div>
+         <div>
+            <p-floatlabel variant="on">
+                <input pInputText id="username" name="username" [(ngModel)]="userRequest.username" autocomplete="off" />
+                <label for="username">Username</label>
+            </p-floatlabel>
+             @if(hasError('username')) {
+                    <small class="text-red-500">{{ getErrorMsg('username') }}</small>
+                }
+        </div>
+         <div>
+            <p-floatlabel variant="on">
+                <input pInputText id="email" name="email" [(ngModel)]="userRequest.email" autocomplete="off" />
+                <label class="mb-2 " for="email">User Email</label>
+            </p-floatlabel>
+             @if(hasError('email')) {
+                    <small class="text-red-500">{{ getErrorMsg('email') }}</small>
+                }
+        </div>
+        <div>
+            <p-floatlabel variant="on">
+                <input type="password" pInputText id="password" name="password" [(ngModel)]="userRequest.password" autocomplete="off" />
+                <label for="password">User Password</label>
+            </p-floatlabel>
+             @if(hasError('password')) {
+                    <small class="text-red-500">{{ getErrorMsg('password') }}</small>
+                }
+        </div>
+        <div class="flex  gap-3">
+        <p-button label="Save" (click)="saveUser()"></p-button>
+        <p-button label="Cancel" class="p-button-secondary" (click)="cancel()"></p-button>
+    </div>
+    </div>
+</div>

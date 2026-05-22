@@ -1,0 +1,89 @@
+<p-toast position="top-right"/>
+<div class="flex justify-content-center align-items-center">
+    <div class="flex flex-column gap-3">
+            <div>
+                <h1>Register</h1>
+            </div>
+            <div class="flex gap-3">
+            <div>
+                <h1>Company info</h1>
+                <div class="py-2">
+                    <p-floatlabel variant="on">
+                        <input pInputText id="username" name="companyName" [(ngModel)]="registerRequest.companyName" autocomplete="off" />
+                        <label for="username">Company Name</label>
+                    </p-floatlabel>
+                    @if(hasError('companyName')) {
+                            <small class="text-red-500">{{ getErrorMsg('companyName') }}</small>
+                        }
+                </div>
+                <div class="py-2">
+                    <p-floatlabel variant="on">
+                        <input pInputText id="password" name="companyCode" [(ngModel)]="registerRequest.companyCode" autocomplete="off" />
+                        <label for="password">Company Code</label>
+                    </p-floatlabel>
+                    @if(hasError('companyCode')) {
+                            <small class="text-red-500">{{ getErrorMsg('companyCode') }}</small>
+                        }
+                </div>
+                <div>
+                    <p-floatlabel variant="on">
+                        <input pInputText id="password" name="email" [(ngModel)]="registerRequest.email" autocomplete="off" />
+                        <label for="password">Email</label>
+                    </p-floatlabel>
+                    @if(hasError('email')) {
+                            <small class="text-red-500">{{ getErrorMsg('email') }}</small>
+                        }
+                </div>
+            </div>
+             <p-divider layout="vertical"/>
+            
+            <div>
+                <div><h1>Admin Info</h1></div>
+                <div class="py-2">
+                    <p-floatlabel variant="on">
+                        <input pInputText id="adminFullName" name="adminFullName" [(ngModel)]="registerRequest.adminFullName" autocomplete="off" />
+                        <label for="adminFullName">Full Name</label>
+                    </p-floatlabel>
+                    @if(hasError('adminFullName')) {
+                            <small class="text-red-500">{{ getErrorMsg('adminFullName') }}</small>
+                        }
+                </div>
+                <div>
+                    <p-floatlabel variant="on">
+                        <input pInputText id="adminUsername" name="adminUsername" [(ngModel)]="registerRequest.adminUsername" autocomplete="off" />
+                        <label for="adminUsername">Username</label>
+                    </p-floatlabel>
+                    @if(hasError('adminUsername')) {
+                            <small class="text-red-500">{{ getErrorMsg('adminUsername') }}</small>
+                        }
+                </div>
+                <div class="py-2">
+                    <p-floatlabel variant="on">
+                        <input pInputText id="adminEmail" name="adminEmail" [(ngModel)]="registerRequest.adminEmail" autocomplete="off" />
+                        <label for="adminEmail">Admin Email</label>
+                    </p-floatlabel>
+                    @if(hasError('adminEmail')) {
+                            <small class="text-red-500">{{ getErrorMsg('adminEmail') }}</small>
+                        }
+                </div>
+                <div class="py-2">
+                    <p-floatlabel variant="on">
+                        <input pInputText id="adminPassword" name="adminPassword" [(ngModel)]="registerRequest.adminPassword" autocomplete="off" />
+                        <label for="adminPassword">Password</label>
+                    </p-floatlabel>
+                    @if(hasError('adminPassword')) {
+                            <small class="text-red-500">{{ getErrorMsg('adminPassword') }}</small>
+                        }
+                </div>
+            </div>
+            </div>
+            
+            
+        <div>
+            <p-button label="Register" (onClick)="register()"/>
+        </div>
+        <div>
+            <p-button label="Go to Login" variant="text" severity="info" (onClick)="navigateToLogin()"/>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,51 @@
+ <p-toast position="top-right"/>
+ @if(users.length > 0){
+    <div>
+    <h2>User List</h2>
+    <div class="flex justify-content-end">
+        <p-button label="Add User" icon="pi pi-plus" class="p-button-sm p-button-outlined" (click)="addUser()"></p-button>
+    </div>
+    <div class="card">
+        <p-table [value]="users" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template #header>
+                <tr>
+                    <th>First Name</th>
+                    <th>Last Name</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    
+                    <th><i class="pi pi-spin pi-cog" style="font-size: 1rem;"></i></th>
+                </tr>
+            </ng-template>
+            <ng-template #body let-user>
+                <tr>
+                    <td>{{ user.firstName }}</td>
+                    <td>{{ user.lastName }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.role }}</td>
+                   
+                    <td>
+                        <div class="flex justify-content-center gap-2">
+                           
+                                <i (click)="editUser(user.id)" class="pi pi-pencil cursor-pointer" style="color: slateblue;" pTooltip="Edit User"></i>
+                            
+                                <i (click)="deleteUser(user.id)" class="pi pi-trash cursor-pointer" style="color: red;" pTooltip="Delete User"></i>
+                                  
+                        </div>
+                    </td>
+                </tr>
+            </ng-template>
+        </p-table>
+    </div>
+
+ </div>
+        
+ }@else {
+    <div class="flex justify-content-center">
+        <p-button label="create your first user" icon="pi pi-plus" class="p-button-sm p-button-outlined" (click)="addUser()"></p-button>
+    </div>
+    <p>no Users found</p>
+ }
+ 

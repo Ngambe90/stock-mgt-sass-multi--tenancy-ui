@@ -1,0 +1,1471 @@
+{
+"openapi": "3.1.0",
+"info": {
+"title": "OpenAPI definition",
+"version": "v0"
+},
+"servers": [
+{
+"url": "http://localhost:8081",
+"description": "Generated server url"
+}
+],
+"tags": [
+{
+"name": "Tenant",
+"description": "Tenant API"
+},
+{
+"name": "Authentication",
+"description": "Authentication API"
+},
+{
+"name": "Category",
+"description": "Category API"
+},
+{
+"name": "User",
+"description": "User API"
+},
+{
+"name": "Stock Mvt",
+"description": "Stock Mvt API"
+},
+{
+"name": "Product",
+"description": "Product API"
+}
+],
+"paths": {
+"/api/v1/users/{user-id}": {
+"get": {
+"tags": [
+"User"
+],
+"operationId": "getUserById",
+"parameters": [
+{
+"name": "user-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/UserResponse"
+}
+}
+}
+}
+}
+},
+"put": {
+"tags": [
+"User"
+],
+"operationId": "updatetUser",
+"parameters": [
+{
+"name": "user-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"requestBody": {
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/UserRequest"
+}
+}
+},
+"required": true
+},
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+},
+"delete": {
+"tags": [
+"User"
+],
+"operationId": "deleteUser",
+"parameters": [
+{
+"name": "user-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+}
+},
+"/api/v1/users/{user-id}/enable": {
+"put": {
+"tags": [
+"User"
+],
+"operationId": "enableUser",
+"parameters": [
+{
+"name": "user-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+}
+},
+"/api/v1/users/{user-id}/disable": {
+"put": {
+"tags": [
+"User"
+],
+"summary": "Disable User",
+"description": "Disable a user account (prevents login)",
+"operationId": "disableUser",
+"parameters": [
+{
+"name": "user-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+}
+},
+"/api/v1/stockmvts/{stockmvt-id}": {
+"get": {
+"tags": [
+"Stock Mvt"
+],
+"operationId": "getStockMvtById",
+"parameters": [
+{
+"name": "stockmvt-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/CategorieDtoResponse"
+}
+}
+}
+}
+}
+},
+"put": {
+"tags": [
+"Stock Mvt"
+],
+"operationId": "updateStockMvt",
+"parameters": [
+{
+"name": "stockmvt-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"requestBody": {
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/StockMvtDtoRequest"
+}
+}
+}
+},
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+},
+"delete": {
+"tags": [
+"Stock Mvt"
+],
+"operationId": "deleteStockMvt",
+"parameters": [
+{
+"name": "stockmvt-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/StockMvtDtoResponse"
+}
+}
+}
+}
+}
+}
+},
+"/api/v1/products/{product-id}": {
+"get": {
+"tags": [
+"Product"
+],
+"operationId": "getProductById",
+"parameters": [
+{
+"name": "product-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/ProductDtoResponse"
+}
+}
+}
+}
+}
+},
+"put": {
+"tags": [
+"Product"
+],
+"operationId": "updateProduct",
+"parameters": [
+{
+"name": "product-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"requestBody": {
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/ProductDtoRequest"
+}
+}
+},
+"required": true
+},
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+},
+"delete": {
+"tags": [
+"Product"
+],
+"operationId": "deleteProduct",
+"parameters": [
+{
+"name": "product-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/CategorieDtoResponse"
+}
+}
+}
+}
+}
+}
+},
+"/api/v1/categories/{categorie-id}": {
+"get": {
+"tags": [
+"Category"
+],
+"operationId": "getCategoryId",
+"parameters": [
+{
+"name": "categorie-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/CategorieDtoResponse"
+}
+}
+}
+}
+}
+},
+"put": {
+"tags": [
+"Category"
+],
+"operationId": "updateCategory",
+"parameters": [
+{
+"name": "categorie-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"requestBody": {
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/CategorieDtoRequest"
+}
+}
+},
+"required": true
+},
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+},
+"delete": {
+"tags": [
+"Category"
+],
+"operationId": "deleteCategory",
+"parameters": [
+{
+"name": "categorie-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/CategorieDtoResponse"
+}
+}
+}
+}
+}
+}
+},
+"/api/v1/users": {
+"get": {
+"tags": [
+"User"
+],
+"operationId": "getAllUsers",
+"parameters": [
+{
+"name": "0",
+"in": "query",
+"required": true,
+"schema": {
+"type": "integer",
+"format": "int32"
+}
+},
+{
+"name": "10",
+"in": "query",
+"required": true,
+"schema": {
+"type": "integer",
+"format": "int32"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/PageResponseUserResponse"
+}
+}
+}
+}
+}
+},
+"post": {
+"tags": [
+"User"
+],
+"operationId": "creatUser",
+"requestBody": {
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/UserRequest"
+}
+}
+},
+"required": true
+},
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+}
+},
+"/api/v1/tenants/approuve/{tenant-id}": {
+"post": {
+"tags": [
+"Tenant"
+],
+"operationId": "approuve",
+"parameters": [
+{
+"name": "tenant-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+}
+},
+"/api/v1/stockmvts": {
+"get": {
+"tags": [
+"Stock Mvt"
+],
+"operationId": "getAllStockMvts",
+"parameters": [
+{
+"name": "page",
+"in": "query",
+"required": false,
+"schema": {
+"type": "integer",
+"format": "int32",
+"default": 0
+}
+},
+{
+"name": "size",
+"in": "query",
+"required": false,
+"schema": {
+"type": "integer",
+"format": "int32",
+"default": 10
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/PageResponseStockMvtDtoResponse"
+}
+}
+}
+}
+}
+},
+"post": {
+"tags": [
+"Stock Mvt"
+],
+"operationId": "createStockMvt",
+"requestBody": {
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/StockMvtDtoRequest"
+}
+}
+}
+},
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+}
+},
+"/api/v1/products": {
+"get": {
+"tags": [
+"Product"
+],
+"operationId": "getAllProducts",
+"parameters": [
+{
+"name": "page",
+"in": "query",
+"required": false,
+"schema": {
+"type": "integer",
+"format": "int32",
+"default": 0
+}
+},
+{
+"name": "size",
+"in": "query",
+"required": false,
+"schema": {
+"type": "integer",
+"format": "int32",
+"default": 10
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/PageResponseProductDtoResponse"
+}
+}
+}
+}
+}
+},
+"post": {
+"tags": [
+"Product"
+],
+"operationId": "createProduct",
+"requestBody": {
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/ProductDtoRequest"
+}
+}
+},
+"required": true
+},
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+}
+},
+"/api/v1/categories": {
+"get": {
+"tags": [
+"Category"
+],
+"operationId": "getAllCategoryId",
+"parameters": [
+{
+"name": "page",
+"in": "query",
+"required": false,
+"schema": {
+"type": "integer",
+"format": "int32",
+"default": 0
+}
+},
+{
+"name": "size",
+"in": "query",
+"required": false,
+"schema": {
+"type": "integer",
+"format": "int32",
+"default": 10
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/PageResponseCategorieDtoResponse"
+}
+}
+}
+}
+}
+},
+"post": {
+"tags": [
+"Category"
+],
+"operationId": "createCategory",
+"requestBody": {
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/CategorieDtoRequest"
+}
+}
+},
+"required": true
+},
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+}
+},
+"/api/v1/auth/register": {
+"post": {
+"tags": [
+"Authentication"
+],
+"operationId": "register",
+"requestBody": {
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/TenantRegisterRequest"
+}
+}
+},
+"required": true
+},
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+}
+},
+"/api/v1/auth/login": {
+"post": {
+"tags": [
+"Authentication"
+],
+"operationId": "login",
+"requestBody": {
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/LoginRequest"
+}
+}
+},
+"required": true
+},
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/LoginResponse"
+}
+}
+}
+}
+}
+}
+},
+"/api/v1/tenants/suspend/{tenant-id}": {
+"patch": {
+"tags": [
+"Tenant"
+],
+"operationId": "suspendTenant",
+"parameters": [
+{
+"name": "tenant-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+}
+},
+"/api/v1/tenants/deactivate/{tenant-id}": {
+"patch": {
+"tags": [
+"Tenant"
+],
+"operationId": "deactivate",
+"parameters": [
+{
+"name": "tenant-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+}
+},
+"/api/v1/tenants/activate/{tenant-id}": {
+"patch": {
+"tags": [
+"Tenant"
+],
+"operationId": "activate",
+"parameters": [
+{
+"name": "tenant-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK"
+}
+}
+}
+},
+"/api/v1/tenants": {
+"get": {
+"tags": [
+"Tenant"
+],
+"operationId": "findAllTenants",
+"parameters": [
+{
+"name": "page",
+"in": "query",
+"required": false,
+"schema": {
+"type": "integer",
+"format": "int32",
+"default": 0
+}
+},
+{
+"name": "size",
+"in": "query",
+"required": false,
+"schema": {
+"type": "integer",
+"format": "int32",
+"default": 10
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/PageResponseTenantResponse"
+}
+}
+}
+}
+}
+}
+},
+"/api/v1/stockmvts/product/{product-id}": {
+"get": {
+"tags": [
+"Stock Mvt"
+],
+"operationId": "getAllStockMvtsByProductId",
+"parameters": [
+{
+"name": "product-id",
+"in": "path",
+"required": true,
+"schema": {
+"type": "string"
+}
+},
+{
+"name": "page",
+"in": "query",
+"required": false,
+"schema": {
+"type": "integer",
+"format": "int32",
+"default": 0
+}
+},
+{
+"name": "size",
+"in": "query",
+"required": false,
+"schema": {
+"type": "integer",
+"format": "int32",
+"default": 10
+}
+}
+],
+"responses": {
+"200": {
+"description": "OK",
+"content": {
+"application/json": {
+"schema": {
+"$ref": "#/components/schemas/PageResponseStockMvtDtoResponse"
+}
+}
+}
+}
+}
+}
+}
+},
+"components": {
+"schemas": {
+"UserRequest": {
+"type": "object",
+"properties": {
+"username": {
+"type": "string",
+"minLength": 1
+},
+"email": {
+"type": "string",
+"minLength": 1
+},
+"password": {
+"type": "string",
+"minLength": 1
+},
+"firstName": {
+"type": "string",
+"minLength": 1
+},
+"lastName": {
+"type": "string",
+"minLength": 1
+},
+"role": {
+"type": "string",
+"enum": [
+"ROLE_PLATFORM_ADMIN",
+"ROLE_COMPANY_ADMIN",
+"ROLE_ADMINISTRATOR",
+"ROLE_USER",
+"ROLE_SALE_OPERATOR"
+]
+}
+},
+"required": [
+"email",
+"firstName",
+"lastName",
+"password",
+"role",
+"username"
+]
+},
+"StockMvtDtoRequest": {
+"type": "object",
+"properties": {
+"typeMvt": {
+"type": "string",
+"enum": [
+"IN",
+"OUT"
+],
+"minLength": 1
+},
+"qunatity": {
+"type": "integer",
+"format": "int32"
+},
+"dateMvt": {
+"type": "string",
+"format": "date-time"
+},
+"comment": {
+"type": "string"
+},
+"productId": {
+"type": "string",
+"minLength": 1
+}
+},
+"required": [
+"dateMvt",
+"productId",
+"typeMvt"
+]
+},
+"ProductDtoRequest": {
+"type": "object",
+"properties": {
+"product_name": {
+"type": "string",
+"maxLength": 255,
+"minLength": 3
+},
+"reference": {
+"type": "string",
+"maxLength": 255,
+"minLength": 3
+},
+"description": {
+"type": "string"
+},
+"price": {
+"type": "number"
+},
+"alerteThresholds": {
+"type": "integer",
+"format": "int32"
+},
+"categoryId": {
+"type": "string",
+"minLength": 1
+}
+},
+"required": [
+"categoryId",
+"product_name",
+"reference"
+]
+},
+"CategorieDtoRequest": {
+"type": "object",
+"properties": {
+"categorieName": {
+"type": "string",
+"maxLength": 255,
+"minLength": 3
+},
+"description": {
+"type": "string"
+}
+},
+"required": [
+"categorieName"
+]
+},
+"TenantRegisterRequest": {
+"type": "object",
+"properties": {
+"companyName": {
+"type": "string",
+"minLength": 1
+},
+"companyCode": {
+"type": "string",
+"minLength": 1
+},
+"email": {
+"type": "string",
+"minLength": 1
+},
+"adminFullName": {
+"type": "string",
+"minLength": 1
+},
+"adminEmail": {
+"type": "string",
+"minLength": 1
+},
+"adminUsername": {
+"type": "string",
+"minLength": 1
+},
+"adminPassword": {
+"type": "string",
+"minLength": 1
+}
+},
+"required": [
+"adminEmail",
+"adminFullName",
+"adminPassword",
+"adminUsername",
+"companyCode",
+"companyName",
+"email"
+]
+},
+"LoginRequest": {
+"type": "object",
+"properties": {
+"username": {
+"type": "string",
+"minLength": 1
+},
+"password": {
+"type": "string",
+"minLength": 1
+}
+},
+"required": [
+"password",
+"username"
+]
+},
+"LoginResponse": {
+"type": "object",
+"properties": {
+"accessToken": {
+"type": "string"
+},
+"tokenType": {
+"type": "string"
+}
+}
+},
+"PageResponseUserResponse": {
+"type": "object",
+"properties": {
+"content": {
+"type": "array",
+"items": {
+"$ref": "#/components/schemas/UserResponse"
+}
+},
+"page": {
+"type": "integer",
+"format": "int32"
+},
+"size": {
+"type": "integer",
+"format": "int32"
+},
+"totalElements": {
+"type": "integer",
+"format": "int64"
+},
+"totalPages": {
+"type": "integer",
+"format": "int32"
+},
+"hasNext": {
+"type": "boolean"
+},
+"hasPrevious": {
+"type": "boolean"
+},
+"hasFirst": {
+"type": "boolean"
+},
+"haslast": {
+"type": "boolean"
+}
+}
+},
+"UserResponse": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"username": {
+"type": "string"
+},
+"email": {
+"type": "string"
+},
+"password": {
+"type": "string"
+},
+"firstName": {
+"type": "string"
+},
+"lastName": {
+"type": "string"
+},
+"role": {
+"type": "string",
+"enum": [
+"ROLE_PLATFORM_ADMIN",
+"ROLE_COMPANY_ADMIN",
+"ROLE_ADMINISTRATOR",
+"ROLE_USER",
+"ROLE_SALE_OPERATOR"
+]
+}
+}
+},
+"PageResponseTenantResponse": {
+"type": "object",
+"properties": {
+"content": {
+"type": "array",
+"items": {
+"$ref": "#/components/schemas/TenantResponse"
+}
+},
+"page": {
+"type": "integer",
+"format": "int32"
+},
+"size": {
+"type": "integer",
+"format": "int32"
+},
+"totalElements": {
+"type": "integer",
+"format": "int64"
+},
+"totalPages": {
+"type": "integer",
+"format": "int32"
+},
+"hasNext": {
+"type": "boolean"
+},
+"hasPrevious": {
+"type": "boolean"
+},
+"hasFirst": {
+"type": "boolean"
+},
+"haslast": {
+"type": "boolean"
+}
+}
+},
+"TenantResponse": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"companyName": {
+"type": "string"
+},
+"companyCode": {
+"type": "string"
+},
+"email": {
+"type": "string"
+},
+"adminFullName": {
+"type": "string"
+},
+"adminEmail": {
+"type": "string"
+},
+"adminUsername": {
+"type": "string"
+},
+"adminPassword": {
+"type": "string"
+},
+"status": {
+"type": "string",
+"enum": [
+"PENDING",
+"ACTIVE",
+"SUSPENDED",
+"INACTIVE"
+]
+},
+"createdAt": {
+"type": "string",
+"format": "date-time"
+}
+}
+},
+"PageResponseStockMvtDtoResponse": {
+"type": "object",
+"properties": {
+"content": {
+"type": "array",
+"items": {
+"$ref": "#/components/schemas/StockMvtDtoResponse"
+}
+},
+"page": {
+"type": "integer",
+"format": "int32"
+},
+"size": {
+"type": "integer",
+"format": "int32"
+},
+"totalElements": {
+"type": "integer",
+"format": "int64"
+},
+"totalPages": {
+"type": "integer",
+"format": "int32"
+},
+"hasNext": {
+"type": "boolean"
+},
+"hasPrevious": {
+"type": "boolean"
+},
+"hasFirst": {
+"type": "boolean"
+},
+"haslast": {
+"type": "boolean"
+}
+}
+},
+"StockMvtDtoResponse": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"typeMvt": {
+"type": "string",
+"enum": [
+"IN",
+"OUT"
+]
+},
+"qunatity": {
+"type": "integer",
+"format": "int32"
+},
+"dateMvt": {
+"type": "string",
+"format": "date-time"
+},
+"comment": {
+"type": "string"
+}
+}
+},
+"CategorieDtoResponse": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"categorieName": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"nbProducts": {
+"type": "integer",
+"format": "int32"
+}
+}
+},
+"PageResponseProductDtoResponse": {
+"type": "object",
+"properties": {
+"content": {
+"type": "array",
+"items": {
+"$ref": "#/components/schemas/ProductDtoResponse"
+}
+},
+"page": {
+"type": "integer",
+"format": "int32"
+},
+"size": {
+"type": "integer",
+"format": "int32"
+},
+"totalElements": {
+"type": "integer",
+"format": "int64"
+},
+"totalPages": {
+"type": "integer",
+"format": "int32"
+},
+"hasNext": {
+"type": "boolean"
+},
+"hasPrevious": {
+"type": "boolean"
+},
+"hasFirst": {
+"type": "boolean"
+},
+"haslast": {
+"type": "boolean"
+}
+}
+},
+"ProductDtoResponse": {
+"type": "object",
+"properties": {
+"id": {
+"type": "string"
+},
+"product_name": {
+"type": "string"
+},
+"reference": {
+"type": "string"
+},
+"description": {
+"type": "string"
+},
+"price": {
+"type": "number"
+},
+"alerteThresholds": {
+"type": "integer",
+"format": "int32"
+},
+"categoryId": {
+"type": "string"
+},
+"categoryName": {
+"type": "string"
+},
+"availableQuantity": {
+"type": "integer",
+"format": "int32"
+}
+}
+},
+"PageResponseCategorieDtoResponse": {
+"type": "object",
+"properties": {
+"content": {
+"type": "array",
+"items": {
+"$ref": "#/components/schemas/CategorieDtoResponse"
+}
+},
+"page": {
+"type": "integer",
+"format": "int32"
+},
+"size": {
+"type": "integer",
+"format": "int32"
+},
+"totalElements": {
+"type": "integer",
+"format": "int64"
+},
+"totalPages": {
+"type": "integer",
+"format": "int32"
+},
+"hasNext": {
+"type": "boolean"
+},
+"hasPrevious": {
+"type": "boolean"
+},
+"hasFirst": {
+"type": "boolean"
+},
+"haslast": {
+"type": "boolean"
+}
+}
+}
+}
+}
+}
